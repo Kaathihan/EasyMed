@@ -73,4 +73,10 @@ dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
 }
 
-apply plugin: 'com.google.gms.google-services'
+// Firebase config is git-ignored (see google-services.example.json). Apply the
+// plugin only when a real google-services.json is present so a fresh clone builds.
+if (file('google-services.json').exists()) {
+    apply plugin: 'com.google.gms.google-services'
+} else {
+    logger.warn('google-services.json not found: building without Firebase config (sign-in and cloud sync disabled)')
+}

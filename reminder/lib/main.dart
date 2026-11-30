@@ -6,7 +6,12 @@ import 'package:firebase_core/firebase_core.dart';
 
 Future main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
+  try {
+    await Firebase.initializeApp();
+  } catch (e) {
+    // No google-services.json: guest mode still works, Google sign-in won't.
+    debugPrint('Firebase not configured, continuing in guest mode: $e');
+  }
 
   runApp(const MyApp());
 }
