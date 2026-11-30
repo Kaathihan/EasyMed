@@ -38,20 +38,28 @@ EasyMed allows users to:
 - Firebase account for backend services
 
 ### Steps
-1. **Clone the repository:**
+1. **Clone the repository and enter the Flutter project:**
    ```bash
    git clone https://github.com/Kaathihan/EasyMed.git
-2. **Open the project in Android Studio.**
-3. **Configure Firebase:**
-      - Add your SHA-1 and SHA-256 keys to the Firebase project settings.
-4. **Install dependencies:**
+   cd EasyMed/reminder
    ```
+2. **Add your Firebase config.** Create a Firebase project, register the Android app (`com.example.reminder`) with your SHA-1 and SHA-256 fingerprints, then download `google-services.json` into `android/app/`. `android/app/google-services.example.json` shows the expected shape. The real file is git-ignored.
+3. **Add your Google Maps key** to `android/local.properties` (also git-ignored):
+   ```properties
+   google.maps.apiKey=YOUR_GOOGLE_MAPS_API_KEY
+   ```
+4. **Install dependencies:**
+   ```bash
    flutter pub get
    ```
-5. **Run the application:**
+5. **Run the app, passing the map keys at build time:**
+   ```bash
+   flutter run \
+     --dart-define=MAPBOX_ACCESS_TOKEN=YOUR_MAPBOX_PUBLIC_TOKEN \
+     --dart-define=GOOGLE_MAPS_API_KEY=YOUR_GOOGLE_MAPS_API_KEY
    ```
-   flutter run
-   ```
+
+> **Toolchain note:** this was a 2022 course project built on Flutter 2.x / Dart 2.18 (`sdk: '>=2.18.0 <3.0.0'`). Current Flutter 3 / Dart 3 releases will refuse to resolve it, so use Flutter 3.3.x or earlier (e.g. via [fvm](https://fvm.app)) to build it as-is.
 
 ### Usage
 - Login with Google: Add SHA keys to Firebase and log in using your Google account.
@@ -67,7 +75,7 @@ EasyMed allows users to:
 - Languages: Dart
 - Framework: Flutter
 - Backend: Firebase
-- APIs: Google Maps API for geolocation and geocoding
+- APIs: Google Maps API for geolocation and geocoding, Mapbox for map tiles
 
 ### Contributors
 - Fadi Chamas 
@@ -77,12 +85,10 @@ EasyMed allows users to:
 - Eihab Syed
   
 ### Contributing
+Contributions are welcome:
 
-   1. Contributions are welcome! Please follow these steps:
-   2. Fork the repository.
-   3. Create a new branch: git checkout -b feature/YourFeature
-   4. Commit your changes: git commit -m 'Add some feature'
-   5. Push to the branch: git push origin feature/YourFeature
-   6. Open a pull request.
-
-      
+1. Fork the repository.
+2. Create a branch: `git checkout -b feature/YourFeature`
+3. Commit your changes: `git commit -m "Add some feature"`
+4. Push the branch: `git push origin feature/YourFeature`
+5. Open a pull request.

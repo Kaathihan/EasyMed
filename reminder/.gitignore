@@ -42,3 +42,7 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Secrets: download your own from the Firebase console
+**/google-services.json
+**/GoogleService-Info.plist

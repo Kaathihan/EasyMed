@@ -52,6 +52,8 @@ android {
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
         multiDexEnabled true
+        // Set google.maps.apiKey in android/local.properties (git-ignored)
+        manifestPlaceholders = [googleMapsApiKey: localProperties.getProperty('google.maps.apiKey', '')]
     }
 
     buildTypes {
