@@ -43,7 +43,7 @@ EasyMed allows users to:
    git clone https://github.com/Kaathihan/EasyMed.git
    cd EasyMed/reminder
    ```
-2. **(Optional) Add your Firebase config** for Google sign-in and cloud sync. Without it the app builds and runs in guest mode. Create a Firebase project, register the Android app (`com.example.reminder`) with your SHA-1 and SHA-256 fingerprints, then download `google-services.json` into `android/app/`. `android/app/google-services.example.json` shows the expected shape. The real file is git-ignored.
+2. **(Optional) Add your Firebase config** for Google sign-in and cloud sync. Without it, Firebase setup is skipped and only guest mode is available. Create a Firebase project, register the Android app (`com.example.reminder`) with your SHA-1 and SHA-256 fingerprints, then download `google-services.json` into `android/app/`. `android/app/google-services.example.json` shows the expected shape. The real file is git-ignored.
 3. **Add your Google Maps key** to `android/local.properties` (also git-ignored):
    ```properties
    google.maps.apiKey=YOUR_GOOGLE_MAPS_API_KEY
