@@ -3,9 +3,18 @@
 
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/> 
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
-    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <!-- Least privilege: location is only used while the pharmacy map is open,
+         so ACCESS_BACKGROUND_LOCATION was removed. -->
 
+   <!-- allowBackup/dataExtractionRules: medication schedules are health data and must
+        not leave the device in cloud or device-to-device backups.
+        networkSecurityConfig: refuse any cleartext (http://) traffic. -->
    <application
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:usesCleartextTraffic="false"
         android:label="reminder"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">

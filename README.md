@@ -92,3 +92,7 @@ Contributions are welcome:
 3. Commit your changes: `git commit -m "Add some feature"`
 4. Push the branch: `git push origin feature/YourFeature`
 5. Open a pull request.
+
+## Security
+
+How this project is secured, its known limits, and how to report a vulnerability privately: [SECURITY.md](SECURITY.md).
